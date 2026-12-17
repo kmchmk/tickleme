@@ -104,6 +104,17 @@ Switching outfit plays short clips between the two pictures: jeans → bikini pl
   request), so switching never shows a loading state. The home page does the same for the transition clips in the background
   (`/api/transitions`).
 
+## Stroking ("slide to tickle")
+A **tap** plays the spot's clip. A **slide** (the finger moves more than 10 px) strokes instead:
+- a hand follows the finger (`components/Hand.tsx`); on touchscreens it touches 52 px above the finger so it stays visible;
+- the skin under the hand gives a little (`lib/skin-warp.ts`): a WebGL patch redrawn from the live video, pressed in and
+  dragged along, springing back on release. Only inside the body's zones, never the chest/groin zones;
+- ticklish spots (underarms, ribs, stomach, neck, feet) share one tickle meter (`lib/stroke.ts`); when it fills, the
+  clip of the spot under the hand plays, then a short cooldown. Gentle spots and the chest/groin zones never react.
+
+Tuning lives at the top of `lib/stroke.ts` (`SLIDE_PX`, `METER_FULL`, drain, cooldown) and `components/TouchLayer.tsx`
+(`TOUCH_LIFT`, `MAX_DRAG_PX`). Tests: `tests/stroke.test.ts`.
+
 ## Admin (`/admin`)
 
 Only emails listed in `ALLOWED_ADMIN_EMAILS` (comma separated, set in Vercel) can open it; everyone else gets the normal "not found".

@@ -8,6 +8,7 @@ export interface StageHandle {
   tap: (url: string) => Promise<void>;
   transition: (steps: TStep[], target: Display, blurPx: number, onProgress?: (p: number) => void) => Promise<void>;
   busy: () => boolean;
+  surface: () => HTMLImageElement | HTMLVideoElement | null;
 }
 
 /**
@@ -37,6 +38,7 @@ const Stage = forwardRef<StageHandle, { initialPoster: string; alt?: string; cla
     tap: (url) => engine.current?.tap(url) ?? Promise.resolve(),
     transition: (steps, target, blurPx, onProgress) => engine.current?.transition(steps, target, blurPx, onProgress) ?? Promise.resolve(),
     busy: () => !!engine.current?.busy,
+    surface: () => engine.current?.surface() ?? null,
   }));
 
   return (

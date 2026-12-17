@@ -265,6 +265,7 @@ export default function AvatarScreen({ avatar, initialVariant, debug }: { avatar
               showHints={hints || debug}
               onPlay={(a) => void stage.current?.tap(snapshot.urls[a.key])}
               onLocked={() => setModal({ type: "paywall", need: "taps" })}
+              surface={() => stage.current?.surface() ?? null}
             />
           )}
 
@@ -328,7 +329,7 @@ export default function AvatarScreen({ avatar, initialVariant, debug }: { avatar
             <button type="button" className="btn btn--ghost" aria-pressed={hints} onClick={() => setHints((h) => !h)}>
               {hints ? "Hide touch spots" : "Show touch spots"}
             </button>
-            <p className="dock-tip">Tap {avatar.name} anywhere to play</p>
+            <p className="dock-tip">Tap a spot for a reaction · slide your finger to tickle</p>
           </>
         )}
       </div>

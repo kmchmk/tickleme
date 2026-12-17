@@ -108,6 +108,14 @@ export class StageEngine {
     return t === "poster" ? this.els.poster : t === "idle" ? this.els.idle : this.els.decks[t];
   }
 
+  /** Whatever is on screen right now (for drawing the skin under a stroking hand). */
+  surface(): HTMLImageElement | HTMLVideoElement | null {
+    if (this.disposed) return null;
+    const el = this.el(this.top);
+    if (el instanceof HTMLVideoElement && !el.videoWidth) return this.els.poster;
+    return el;
+  }
+
   /** Copies whatever is on top onto the canvas and shows the canvas above everything, instantly. */
   private freeze() {
     const c = this.els.freeze;
